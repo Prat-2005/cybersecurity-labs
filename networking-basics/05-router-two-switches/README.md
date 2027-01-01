@@ -1,27 +1,52 @@
 # Router with Two Switches
 
-## Goal
-Build two networks, each with its own switch, joined by a router.
+## Objective
 
-## Tools
-Cisco Packet Tracer, Cisco 1941 router, 2960 switches
+Build two separate LANs, connect each LAN to a switch, and join the networks through a router.
 
-## Steps and observations
-1. Built Network 1 (3 PCs, 192.168.1.x) and Network 2 (3 laptops, 10.0.0.x).
+## Setup and Tools
+
+- **Environment:** Cisco Packet Tracer
+- **Router:** Cisco 1941
+- **Switches:** Cisco 2960
+- **Network 1:** `192.168.1.0/24`
+- **Network 2:** `10.0.0.0/8`
+
+## Methodology
+
+1. Build Network 1 with three PCs and Network 2 with three laptops.
+2. Place one switch in each network.
+3. Configure a router interface for each network.
+4. Set IP addresses and matching default gateways on end devices.
+5. Inspect ARP entries on selected devices.
+6. Ping hosts in both networks and verify the replies.
+7. On the router, run `show ip arp` and `show ip interface brief` to review learned address mappings and interface status.
 
 ![topology](01-topology.png)
 
-2. Ran `arp -a` on PC-A (empty, then one entry) and Laptop-C.
+PC-A and Laptop-C demonstrated ARP behavior on their local network segments.
 
 ![pc a arp](02-pc-a-arp.png)
-
 ![laptop c arp](03-laptop-c-arp.png)
 
-3. Pinged 192.168.1.10 and 10.0.0.10. All replies were received.
+Ping tests confirmed communication with hosts in both network ranges.
 
 ![ping network 1](04-ping-network-1.png)
-
 ![ping network 2](05-ping-network-2.png)
 
-## What I learned
-A switch connects devices within a network, and a router has an interface in each network it joins.
+The router command output provides additional evidence of learned ARP mappings and the configured LAN interfaces:
+
+![Router ARP table](06-route-arp.png)
+![Router interface brief](07-route-interface-brief.png)
+
+## Findings and Evidence
+
+The router ARP table contains entries on both LAN interfaces: `192.168.1.1` and `192.168.1.10` on GigabitEthernet0/0, and `10.0.0.3` and `10.0.0.10` on GigabitEthernet0/1. The interface brief shows GigabitEthernet0/0 (`192.168.1.10`) and GigabitEthernet0/1 (`10.0.0.10`) as up/up. Ping replies were received in both networks, confirming end-to-end connectivity.
+
+## Key Takeaways
+
+- Switches connect and forward frames between devices in the same LAN.
+- Routers connect separate IP networks and forward packets between them.
+- End devices use their default gateway for traffic outside their local subnet.
+- Successful ping replies in both directions confirm IP addressing and gateway configuration are working.
+- `show ip arp` maps learned IP addresses to MAC addresses and router interfaces; `show ip interface brief` quickly summarizes interface addresses and status.

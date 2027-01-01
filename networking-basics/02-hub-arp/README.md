@@ -1,33 +1,41 @@
 # Hub and ARP
 
-## Goal
-See how ARP tables change for devices connected through a hub.
+## Objective
 
-## Tools
-Cisco Packet Tracer
+Observe how a hub forwards traffic and how ARP tables change on devices connected to the same network segment.
 
-## Steps and observations
-1. Connected a PC, a laptop and a server to a hub.
+## Setup and Tools
+
+- **Environment:** Cisco Packet Tracer
+- **Network devices:** One hub
+- **Connected devices:** PC, laptop and server
+
+## Methodology
+
+1. Connect the PC, laptop and server to the hub.
 
 ![topology](01-topology.png)
 
-2. Ran `arp -a` on all three: every table was empty.
+2. Run `arp -a` on all three devices before communication.
 
 ![pc arp empty](02-pc-arp-empty.png)
-
 ![laptop arp empty](03-laptop-arp-empty.png)
-
 ![server arp empty](04-server-arp-empty.png)
 
-3. After communication between the PC and server, each had the other's entry (13.4.5.x).
+3. Generate communication between the PC and server.
+4. Check the ARP tables again on the PC, server and laptop.
 
 ![pc arp](05-pc-arp.png)
-
 ![server arp](06-server-arp.png)
-
-4. The laptop's table stayed empty.
-
 ![laptop arp](07-laptop-arp.png)
 
-## What I learned
-A hub repeats traffic to every port, but a device that is not the target of an ARP request does not need to add an entry.
+## Findings and Evidence
+
+All three devices initially had empty ARP tables. After PC-to-server communication, the PC and server each learned the other's MAC address. The laptop's ARP table remained empty.
+
+## Key Takeaways
+
+- A hub forwards incoming frames to every connected port.
+- A device retains MAC-address mappings mainly for hosts it communicates with directly.
+- Non-target devices do not automatically gain an ARP entry for the communication pair.
+- A hub does not maintain a forwarding table like a switch.

@@ -7,7 +7,7 @@ if [ -z "$username" ]; then
    exit 1
 fi
 
-read -p "Enter password: " password
+read -sp "Enter password: " password
 
 if [ "$username" = "admin" ] && [ "$password" = "linux123" ]; then
    echo -e "Authentication successful!\nWelcome, Administrator"
